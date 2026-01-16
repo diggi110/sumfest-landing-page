@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reggae Sumfest – Jamaica</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Reggae Sumfest – Jamaica’s biggest reggae festival. Tickets, lineup, merch, schedule, and more.">
+    <meta name="keywords" content="Reggae Sumfest, Jamaica Festival, Reggae, Dancehall, Montego Bay">
+    <meta name="author" content="Reggae Sumfest">
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content="Reggae Sumfest – Jamaica">
+    <meta property="og:description" content="Experience Jamaica’s biggest reggae festival.">
+    <meta property="og:image" content="sumfest-cover.jpg">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">SUMFEST</div>
+    <ul id="menu">
+        <li><a href="#artists">Lineup</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#reels">Reels</a></li>
+        <li><a href="#footer">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- VIDEO -->
+<video controls loop id="bg-video">
+    <source src="videos/y2mate.is - Freddie McGregor - Reggae Sumfest 2023 (Part 3 of 7)-PNs44d8s4Bk-720p-1712755535.mp4" type="video/mp4">
+</video>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Reggae Sumfest</h1>
+        <h2>Montego Bay, Jamaica • Every July</h2>
+
+        <div id="countdown">
+            <div><span id="days"></span>Days</div>
+            <div><span id="hours"></span>Hours</div>
+            <div><span id="minutes"></span>Minutes</div>
+            <div><span id="seconds"></span>Seconds</div>
+        </div>
+
+        <a href="#tickets" class="cta-btn">Get Tickets</a>
+    </div>
+</div>
+
+<!-- ARTISTS -->
+<section id="artists" class="spark">
+    <h2 class="section-title">Artist Lineup</h2>
+    <div class="artists">
+        <div class="artist-card" onclick="openArtist('Shenseea')">
+            <img src="images/shensea.jpg">
+            <h3>Shenseea</h3>
+        </div>
+        <div class="artist-card" onclick="openArtist('Beres')">
+            <img src="images/beres.jpg">
+            <h3>Beres Hammond</h3>
+        </div>
+        <div class="artist-card" onclick="openArtist('Popcaan')">
+            <img src="images/popcorn.jpg">
+            <h3>Popcaan</h3>
+        </div>
+    </div>
+</section>
+
+<!-- ARTIST POPUP -->
+<div id="artistPopup" class="popup" onclick="closeArtist()">
+    <div class="popup-content" id="artistContent"></div>
+</div>
+
+<!-- REELS -->
+<!-- REELS -->
+<section id="reels" class="spark">
+    <h2 class="section-title">Sumfest Reels</h2>
+    <div class="reels">
+        <video controls loop>
+<source src="videos/reel.mp4"></video>
+        <video controls loop src="videos/reel2.mp4"></video>
+        <video controls loop src="videos/beres.mp4"></video>
+    </div>
+</section>
+
+
+<!-- CHECKOUT -->
+<section id="tickets" class="checkout spark">
+    <h2 class="section-title">Ticket Checkout</h2>
+
+    <label>Name</label>
+    <input type="text">
+
+    <label>Email</label>
+    <input type="email">
+
+    <label>Ticket Type</label>
+    <select>
+        <option>General Admission – $80</option>
+        <option>VIP – $150</option>
+        <option>Ultra VIP – $300</option>
+    </select>
+
+    <button class="cta-btn">Complete Purchase</button>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <p>© 2026 Reggae Sumfest</p>
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">TikTok</a>
+</footer>
+
+<script>
+/* MOBILE MENU */
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+/* COUNTDOWN */
+function countdownTimer() {
+    const eventDate = new Date("July 15, 2026 00:00:00").getTime();
+    setInterval(function() {
+        const now = new Date().getTime();
+        const d = eventDate - now;
+        document.getElementById("days").innerHTML = Math.floor(d / (1000*60*60*24));
+        document.getElementById("hours").innerHTML = Math.floor((d % (1000*60*60*24)) / (1000*60*60));
+        document.getElementById("minutes").innerHTML = Math.floor((d % (1000*60*60)) / (1000*60));
+        document.getElementById("seconds").innerHTML = Math.floor((d % (1000*60)) / 1000);
+    }, 1000);
+}
+countdownTimer();
+
+/* ARTIST POPUP */
+function openArtist(name) {
+    document.getElementById("artistPopup").style.display = "flex";
+    document.getElementById("artistContent").innerHTML = `
+        <h2>${name}</h2>
+        <p>Artist bio and details go here.</p>
+    `;
+}
+function closeArtist() {
+    document.getElementById("artistPopup").style.display = "none";
+}
+
+/* SCROLL SPARK ANIMATION */
+const sparks = document.querySelectorAll('.spark');
+function showSparks() {
+    sparks.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            el.classList.add('visible');
+        }
+    });
+}
+window.addEventListener('scroll', showSparks);
+showSparks();
+</script>
+
+</body>
+</html>

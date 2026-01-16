@@ -1,0 +1,187 @@
+/* DARK GOLD GRADIENT BACKGROUND */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #000, #1a1a1a, #000);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+nav .logo { color: #d4af37; font-size: 1.7rem; font-weight: bold; }
+nav ul { display: flex; gap: 20px; list-style: none; }
+nav ul li a { color: #fff; text-decoration: none; }
+nav ul li a:hover { color: #d4af37; }
+
+/* MOBILE MENU */
+.hamburger { display: none; flex-direction: column; cursor: pointer; }
+.hamburger span { width: 25px; height: 3px; background: #d4af37; margin-bottom: 5px; }
+
+@media (max-width: 768px) {
+    nav ul { 
+        display: none; 
+        flex-direction: column; 
+        background: #111; 
+        position: absolute; 
+        top: 70px; 
+        right: 0; 
+        width: 200px; 
+        padding: 20px;
+    }
+    nav ul.active { display: flex; }
+    .hamburger { display: flex; }
+}
+
+/* BACKGROUND VIDEO */
+#bg-video {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: rgba(0,0,0,0.5);
+}
+.hero h1 { font-size: 4rem; color: #d4af37; }
+.hero h2 { color: #00ff88; }
+
+/* COUNTDOWN */
+#countdown { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+#countdown div { 
+    padding: 10px 20px; 
+    border: 1px solid #d4af37; 
+    border-radius: 10px; 
+    background: rgba(255,255,255,0.1);
+}
+#countdown span { font-size: 2rem; color: #d4af37; }
+
+/* CTA */
+.cta-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: #d4af37;
+    color: #000;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECTION TITLES */
+.section-title {
+    text-align: center;
+    color: #d4af37;
+    font-size: 2rem;
+    margin-top: 60px;
+}
+
+/* GOLD SPARK SCROLL ANIMATION */
+.spark {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s ease-out;
+}
+.spark.visible {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 0 20px #d4af37;
+}
+
+/* ARTIST GRID */
+.artists {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+}
+.artist-card {
+    width: 250px;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+    text-align: center;
+    cursor: pointer;
+}
+.artist-card img { width: 100%; border-radius: 10px; }
+
+/* ARTIST POPUP */
+.popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+.popup-content {
+    background: #111;
+    padding: 30px;
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+}
+
+/* REELS */
+.reels {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 40px;
+    scroll-snap-type: x mandatory;
+    padding: 20px 0;
+}
+.reels video {
+    width: 300px;
+    height: auto;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    scroll-snap-align: center;
+    object-fit: cover;
+}
+
+/* CHECKOUT */
+.checkout {
+    padding: 40px;
+    background: #111;
+    border-top: 2px solid #d4af37;
+}
+.checkout input, .checkout select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #222;
+    border: 1px solid #d4af37;
+    color: #fff;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #000;
+    border-top: 2px solid #d4af37;
+}
+footer a { color: #d4af37; margin: 0 10px; text-decoration: none; }
